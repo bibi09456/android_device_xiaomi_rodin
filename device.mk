@@ -19,35 +19,56 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 $(call inherit-product, vendor/mediatek/ims/ims.mk)
 
 # Dolby
+ifeq ($(TARGET_SHIPS_DOLBY), true)
+
 $(call inherit-product-if-exists, hardware/dolby/dolby.mk)
+
+PRODUCT_PACKAGES += \
+    LunarisDolby
+
+endif
 
 # Camera Configuration
 ifeq ($(TARGET_SHIPS_MIUICAMERA), true)
-    $(call inherit-product-if-exists, device/xiaomi/rodin-miuicamera/device.mk)
-    PRODUCT_VENDOR_PROPERTIES += \
-        vendor.camera.aux.packagelist=com.xiaomi.cameratest,com.xiaomi.factory.mmi,com.xiaomi.runin,com.android.camera
+
+$(call inherit-product-if-exists, device/xiaomi/rodin-miuicamera/device.mk)
+
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.camera.aux.packagelist=com.xiaomi.cameratest,com.xiaomi.factory.mmi,com.xiaomi.runin,com.android.camera
+
 else ifeq ($(TARGET_SHIPS_GCAM), true)
-    $(call inherit-product-if-exists, vendor/gcam/gcam.mk)
-    PRODUCT_VENDOR_PROPERTIES += \
-        vendor.camera.aux.packagelist=com.ss.android.ugc.aweme,org.codeaurora.snapcam,com.agc.gcam88
+
+$(call inherit-product-if-exists, vendor/gcam/gcam.mk)
+
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.camera.aux.packagelist=com.ss.android.ugc.aweme,org.codeaurora.snapcam,com.agc.gcam88
+
 else
-    PRODUCT_VENDOR_PROPERTIES += \
-        vendor.camera.aux.packagelist=org.lineageos.aperture
+
+PRODUCT_VENDOR_PROPERTIES += \
+   vendor.camera.aux.packagelist=org.lineageos.aperture
+
 endif
 
 # Inherit BCR
 ifeq ($(TARGET_SHIPS_BCR), true)
-    $(call inherit-product-if-exists, vendor/bcr/bcr.mk)
+
+$(call inherit-product-if-exists, vendor/bcr/bcr.mk)
+
 endif
 
 # Inherit PixelPlay Music Player
 ifeq ($(TARGET_SHIPS_PIXELPLAY), true)
-    $(call inherit-product-if-exists, vendor/PixelPlay/PixelPlay.mk)
+
+$(call inherit-product-if-exists, vendor/PixelPlay/PixelPlay.mk)
+
 endif
 
 # Inherit ViPER4Android FX
 ifeq ($(TARGET_SHIPS_VIPERFX), true)
+
 $(call inherit-product-if-exists, packages/apps/ViPER4AndroidFX/config.mk)
+
 endif
 
 # Keys
