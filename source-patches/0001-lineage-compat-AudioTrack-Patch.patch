@@ -1,0 +1,31 @@
+From 4e84197de0d5f18772e8cbc6fac45e1988291323 Mon Sep 17 00:00:00 2001
+From: Omkar Parte <rakmoparte@gmail.com>
+Date: Tue, 7 Apr 2026 02:14:33 +0530
+Subject: [PATCH] lineage compat AudioTrack Patch
+
+Change-Id: I65fcd1e8e99e593a5ada06e9a5272c055113538f
+---
+ libaudioclient/AudioTrack.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/libaudioclient/AudioTrack.cpp b/libaudioclient/AudioTrack.cpp
+index e3a2ee9..bd6c3b2 100644
+--- a/libaudioclient/AudioTrack.cpp
++++ b/libaudioclient/AudioTrack.cpp
+@@ -21,11 +21,11 @@ namespace android {
+ 
+ typedef void (*legacy_callback_t)(int event, void* user, void* info);
+ class LegacyCallbackWrapper : public AudioTrack::IAudioTrackCallback {
+-    const AudioTrack::legacy_callback_t mCallback;
++    const legacy_callback_t mCallback;
+     void* const mData;
+ 
+   public:
+-    LegacyCallbackWrapper(AudioTrack::legacy_callback_t callback, void* user)
++    LegacyCallbackWrapper(legacy_callback_t callback, void* user)
+         : mCallback(callback), mData(user) {}
+     size_t onMoreData(const AudioTrack::Buffer& buffer) override {
+         AudioTrack::Buffer copy = buffer;
+-- 
+2.53.0
+
