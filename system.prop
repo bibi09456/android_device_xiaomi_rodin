@@ -66,3 +66,7 @@ ro.support_one_handed_mode=true
 qemu.hw.mainkeys=0
 sys.ipo.disable=1
 sys.ipo.pwrdncap=2
+
+
+# Defines Lunaris-AOSP Device Maintainer
+ro.lunaris.maintainer=RAM-UNLOK
