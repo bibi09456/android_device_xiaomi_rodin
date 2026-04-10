@@ -44,3 +44,7 @@ ro.config.isolated_compilation_enabled=false
 ro.malloc.impl=jemalloc
 ro.nnapi.extensions.deny_on_product=true
 ro.support_one_handed_mode=true
+
+
+# Defines Lunaris-AOSP Device Maintainer
+ro.lunaris.maintainer=RAM-UNLOK
